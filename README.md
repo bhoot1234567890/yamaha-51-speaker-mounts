@@ -147,7 +147,7 @@ In your AVR speaker settings, set all five `NS-B20` and `NS-C20` channels to **`
 
 ---
 
-## Rebuilding & Automated Verification
+## Rebuilding, FEA & Automated Verification
 
 ```bash
 # Re-verify all STL watertightness, mass, overhangs, boolean collisions, wire clearance & chuck clearance:
@@ -155,7 +155,12 @@ python3 verify_meshes.py
 
 # Regenerate 1:1 drilling PDF & SVG templates:
 python3 generate_templates.py
+
+# Generate CalculiX C3D10 orthotropic FEA decks (add --solve if ccx is installed):
+python3 fea/run_v22_fea.py
 ```
+
+* Full chronological build log (`Initial -> 3D-Printable -> CalculiX FEA`) & reusable design rules: [`WORKFLOW_GUIDELINES.md`](WORKFLOW_GUIDELINES.md)
 
 <details>
 <summary>Plate Renders (Isometric Bed Layouts)</summary>
