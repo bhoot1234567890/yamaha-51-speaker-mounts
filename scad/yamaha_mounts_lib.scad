@@ -63,7 +63,7 @@ arm_bot_foot_t      = 5.5;   // Bottom locking flange thickness on arm
 ukey_flange_t       = 2.5;   // U-Lock Yaw Key flange (4.5+5.5+2.5 = 12.5 -> M5x20!)
 m5_bolt_clear_d     = 5.40;  // M5 clearance bore (40-deg teardrop, 0.20 mm radial clear)
 m5_nyloc_af         = 8.35;  // M5 Nyloc hex nut AF pocket (8.0 mm nut + 0.35 mm tol)
-m5_nyloc_depth      = 5.5;   // Pocket depth for 5.0 mm DIN 985 M5 Nyloc nut
+m5_nyloc_depth      = 6.6;   // Pocket depth fitting both tall DIN 982 (6.0-6.3 mm) & DIN 985 (5.0 mm) M5 Nyloc nuts
 
 // Staggered Direct Yaw Pin Holes (0, +-15, +-30 deg)
 yaw_pin_hole_d      = 3.15;  // Cleat/Arm pin hole (for 2.60 mm diamond shear peg)
@@ -674,9 +674,10 @@ module side_printed_truss_cradle(
             strut_2d(foot_toe_node, w_wire_elbow, w = 3.05);
             strut_2d(foot_toe_node, p_sole_mid1_bot, w = 3.05);
         }
-        // Zip-tie strain-relief bridge above bottom foot (positioned cleanly behind w_wire_elbow)
+        // Zip-tie strain-relief bridge above bottom foot (tracks m5_nyloc_depth cleanly behind w_wire_elbow)
         zip_anchor_y = has_yaw_slot ? 29.5 : 26.5;
-        strut_2d([22.5, z_piv_bot + 13.8], [zip_anchor_y, z_piv_bot + 13.8], w = 2.45);
+        zip_anchor_z = z_piv_bot + arm_bot_foot_t + m5_nyloc_depth + 1.4;
+        strut_2d([22.5, zip_anchor_z], [zip_anchor_y, zip_anchor_z], w = 2.45);
     }
 
     difference() {

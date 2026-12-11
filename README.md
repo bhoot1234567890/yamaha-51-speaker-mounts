@@ -2,7 +2,7 @@
 
 Custom parametric OpenSCAD mount system engineered specifically for the **Yamaha NS-P20 5.1 home cinema package** (`4× NS-B20` satellites + `1× NS-C20` horizontal center channel).
 
-> **v2 Redesign + FEA-Validated v2.2 Highlights:** Re-architected into a **2-Piece Ground-Prep System** combining flat-printed wall cleats (`Z_bed = Y_w`) and side-printed **Open Warren Truss + Under-Sole Bridge cradles** (`Z_bed = X_s`) with continuous unbroken XY perimeters, **`271.6 g` ABS (`331.6 g` PETG) total 5.1 set mass (`-62.8%` ABS / `-54.6%` PETG vs v1)**, **`0.00 mm²` structural overhangs (`>45.5°`)**, CalculiX `C3D10` FEA-verified **`SF ≥ 2.26`** even at **`5×` overload + forward bump** (`SF = 14.7–26.7` static), true sole-to-bezel support, **zero blind overhead keyholing**, anti-lift locks on all 5 channels, self-centering `60°` hex-V Nyloc pockets, unobstructed straight-on drilling, and **1:1 printable drilling templates**.
+> **v2 Redesign + FEA-Validated v2.2 Highlights:** Re-architected into a **2-Piece Ground-Prep System** combining flat-printed wall cleats (`Z_bed = Y_w`) and side-printed **Open Warren Truss + Under-Sole Bridge cradles** (`Z_bed = X_s`) with continuous unbroken XY perimeters, **`271.2 g` ABS (`331.2 g` PETG) total 5.1 set mass (`-62.9%` ABS / `-54.7%` PETG vs v1)**, **`0.00 mm²` structural overhangs (`>45.5°`)**, CalculiX `C3D10` FEA-verified **`1×` static `SF = 7.3–26.7` & `0.08–0.59 mm` sag** (passing `5×` overload + forward bump across all mounts), true sole-to-bezel support, **zero blind overhead keyholing**, anti-lift locks on all 5 channels, self-centering `60°` hex-V Nyloc pockets (`DIN 982` + `DIN 985`), unobstructed straight-on drilling, and **1:1 printable drilling templates**.
 
 ![Full Assembly Overview](renders/00_full_assembly_overview.png)
 
@@ -29,16 +29,16 @@ Mass estimates assume real slicer parameters: **`4` walls, `35%` gyroid infill, 
 | :--- | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
 | [`01_ns_b20_front_x2`](scad/01_ns_b20_front_x2.scad) | **2×** | Front L/R Cleat + `+12°` Up Cradle (`0° / ±15°` yaw) | `239.7 × 146.3 × 35.9` | `43.7 cm³` | `52.7 g` / `43.2 g` ea | `2` | **`0.00 mm²`** |
 | [`02_ns_c20_center_x1`](scad/02_ns_c20_center_x1.scad) | **1×** | Center Open H-Rail Cleat (`150 mm`) + `2×` `+12°` Cradles | `212.4 × 249.3 × 31.4` | `75.8 cm³` | `90.9 g` / `74.4 g` | `3` | **`0.00 mm²`** |
-| [`03_ns_b20_rear_x2`](scad/03_ns_b20_rear_x2.scad) | **2×** | Rear L/R Reversible Cleat (`-25 mm` drop) + `-20°` Arm (`0° / ±15° / ±30°`) | `188.4 × 221.2 × 35.9` | `48.7 cm³` | `60.7 g` / `49.7 g` ea | `2` | **`0.00 mm²`** |
+| [`03_ns_b20_rear_x2`](scad/03_ns_b20_rear_x2.scad) | **2×** | Rear L/R Reversible Cleat (`-25 mm` drop) + `-20°` Arm (`0° / ±15° / ±30°`) | `188.4 × 221.2 × 35.9` | `48.7 cm³` | `60.5 g` / `49.5 g` ea | `2` | **`0.00 mm²`** |
 | [`05_accessory_hardware_kit_x1`](scad/05_accessory_hardware_kit_x1.scad) | **1×** | `8×` Collars (`OD 4.80`, `0.45 mm` L1 wall), `2×` `3.3 mm` Gauges (`5.0 mm` slot), `10×` U-Lock Keys (`6× S, 4× L`), `6×` Anti-Lift Clips | `97.8 × 110.8 × 14.9` | `10.9 cm³` | `13.8 g` / `11.3 g` | `26` | **`0.00 mm²`** |
-| **Core 5.1 Set Total (`01×2 + 02×1 + 03×2 + 05×1`)** | **6 plates** | Complete FEA-reinforced 5.1 set | — | **`271.5 cm³`** | **`331.6 g` PETG / `271.6 g` ABS** | `37` | **`0.00 mm²`** |
+| **Core 5.1 Set Total (`01×2 + 02×1 + 03×2 + 05×1`)** | **6 plates** | Complete FEA-reinforced 5.1 set | — | **`271.5 cm³`** | **`331.2 g` PETG / `271.2 g` ABS** | `37` | **`0.00 mm²`** |
 
 ### Optional Rear / Front Variants (`qty = 0` in baseline)
 
 | Optional Plate | Fits Cleat | Role | Footprint (`mm`) | Est. PETG / ABS Mass | Overhangs (`>45.5°`) |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| [`01b_ns_b20_front_6deg_arm_x2`](scad/01b_ns_b20_front_6deg_arm_x2.scad) | Plate `01` Front Cleat | Shallower **`+6°` up** front cradle (replaces `01` arm when mounted closer to ear height) | `121.7 × 145.5 × 12.0` | `29.3 g` / `24.0 g` ea | **`0.00 mm²`** |
-| [`04a_ns_b20_rear_30deg_arm_x2`](scad/04a_ns_b20_rear_30deg_arm_x2.scad) | Plate `03` or `04b` Rear Cleat | Steep **`-30°` down** rear cradle (for high walls / tight rooms) | `93.7 × 166.3 × 12.0` | `36.0 g` / `29.5 g` ea | **`0.00 mm²`** |
+| [`01b_ns_b20_front_6deg_arm_x2`](scad/01b_ns_b20_front_6deg_arm_x2.scad) | Plate `01` Front Cleat | Shallower **`+6°` up** front cradle (replaces `01` arm when mounted closer to ear height) | `121.7 × 145.5 × 12.0` | `29.4 g` / `24.1 g` ea | **`0.00 mm²`** |
+| [`04a_ns_b20_rear_30deg_arm_x2`](scad/04a_ns_b20_rear_30deg_arm_x2.scad) | Plate `03` or `04b` Rear Cleat | Steep **`-30°` down** rear cradle (for high walls / tight rooms) | `93.7 × 166.3 × 12.0` | `35.9 g` / `29.4 g` ea | **`0.00 mm²`** |
 | [`04b_ns_b20_rear_cleat_flush_x2`](scad/04b_ns_b20_rear_cleat_flush_x2.scad) | Fits `-20°` or `-30°` Arm | **`0 mm` ceiling-flush** reversible rear cleat (`6 mm` mud-fillet bevel, top screw `-36 mm` below ceiling) | `96.7 × 221.2 × 35.9` | `24.8 g` / `20.3 g` ea | **`0.00 mm²`** |
 
 ---
@@ -82,8 +82,8 @@ Zero blind keyholing and zero `90°` countersunk splitting forces: every fastene
 | :--- | :---: | :--- | :--- |
 | **Speaker Keyhole Stud** | `6×` | **`M4 × 16 mm` (min `M4 × 14 mm`) DIN 7985** stainless pan-head screw | Paired with printed `Ø4.80 × 2.8 mm` (`ID 3.90 mm`) keyhole shoulder collar (`Plate 05`); set head underside gap to **`3.3 mm`** using the `5.0 mm` fork setup gauge (`11.0 mm` boss) |
 | **Keyhole Lock Nut** | `6×` | **`M4` DIN 985 Nyloc** nylon-insert lock nut (`7.0 mm` AF) | Drops cleanly into side-open self-centering `60°` hex-V pocket (`3.2 mm` solid front wall, `2.4 mm` rear retainer, full nylon engagement) |
-| **Cleat-to-Arm Joint Bolt** | `6×` | **`M5 × 20 mm` DIN 7985 / DIN 912** stainless pan-head or SHCS | Room/bottom-accessible cross-bolt locking bottom shelf (`4.5` cleat + `5.5` foot + `2.5` U-Lock key = `12.5 mm` grip -> `2.5 mm` thread past nut!) |
-| **Cleat-to-Arm Lock Nut** | `6×` | **`M5` DIN 985 Nyloc** nylon-insert lock nut (`8.0 mm` AF) | Drops into bottom foot `60°` hex-V Nyloc pocket; locks pitch, lift, and yaw simultaneously |
+| **Cleat-to-Arm Joint Bolt** | `6×` | **`M5 × 20 mm` DIN 912 / DIN 7985** stainless SHCS or pan-head | Room/bottom-accessible cross-bolt locking bottom shelf (`4.5` cleat + `5.5` foot + `2.5` U-Lock key = `12.5 mm` grip -> **`7.5 mm`** inside pocket, clearing even `6.3 mm` DIN 982 nylon ring cleanly!) |
+| **Cleat-to-Arm Lock Nut** | `6×` | **`M5` DIN 982 or DIN 985 Nyloc** nylon-insert lock nut (`8.0 mm` AF) | Drops into `6.6 mm` deep bottom foot `60°` hex-V Nyloc pocket (fits both `6.0–6.3 mm` DIN 982 & `5.0 mm` DIN 985); locks pitch, lift, and yaw simultaneously |
 | **Wall Mounting Screws** | `16–20×` | **`#8 × 1-1/2" (38 mm)` or `M5 × 40–50 mm` pan-head / washer-head wood screws** | **NEVER use `90°` countersunk screws** — cleats use `Ø11.2 × 1.0 mm` flat spotfaces (`3.5 mm` bearing thickness) |
 | **Drywall / Masonry Anchors** | `8–16×` | **`Ø6 mm` Fischer DuoPower** (`M4/M5`) or **`3/16"` / `M5` SnapToggle** | Use `X = 0` centerline screws in wood studs; use wide `±38 mm` / `±55 mm` toggle ears in hollow drywall |
 | **Damping Pads** | `10×` | **Included Yamaha `1.5 mm` foam/non-skid pads** (trimmed to `~12 × 12 mm`, `12 × 8.9 mm` on Center upper) | Seat into `1.2 mm` deep upper & sole pockets (`0.3 mm` proud of `-0.25 / -0.22 mm` clearance face -> **`0.05–0.08 mm`** net preload against cabinet eliminating buzz without warping bosses) |
