@@ -111,8 +111,9 @@ for name, qty, exp_bodies, role in PARTS:
 
 print(f"\n=== FULL STANDARD 5.1 SET TOTAL (01x2 + 02x1 + 03x2 + 05x1) ===")
 print(f"  Total Solid Volume: {core_set_vol_cm3:.1f} cm^3")
-print(f"  Total Est. PETG Slicer Mass: {core_set_mass_g:.1f} g (v1 baseline: ~731 g | target <= 280 g)")
-if core_set_mass_g > 280.0:
+core_abs_g = core_set_mass_g * (1.04 / 1.27)
+print(f"  Total Est. Slicer Mass: {core_set_mass_g:.1f} g PETG / {core_abs_g:.1f} g ABS (v1 baseline: ~731 g | FEA-stiffened PETG target <= 340 g)")
+if core_set_mass_g > 340.0:
     all_ok = False
 
 print("\n=== BOOLEAN ASSEMBLY COLLISION, WALL/CEILING & SOLE-CONTACT AUDIT ===")

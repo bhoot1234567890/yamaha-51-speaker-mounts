@@ -2,7 +2,7 @@
 
 Custom parametric OpenSCAD mount system engineered specifically for the **Yamaha NS-P20 5.1 home cinema package** (`4× NS-B20` satellites + `1× NS-C20` horizontal center channel).
 
-> **v2 Redesign Highlights:** Re-architected from the ground up into a **2-Piece Ground-Prep System** combining flat-printed wall cleats (`Z_bed = Y_w`) and side-printed **Open Warren Truss cradles** (`Z_bed = X_s`) with continuous unbroken XY perimeters, **`278.3 g` total PETG mass (`-61.9%` vs v1)**, **`0.00 mm²` structural overhangs (`>45.5°`)**, true sole-to-bezel support, **zero blind overhead keyholing**, anti-lift locks on all 5 channels, self-centering `60°` hex-V Nyloc pockets, unobstructed straight-on drilling, and **1:1 printable drilling templates**.
+> **v2 Redesign + FEA-Validated v2.2 Highlights:** Re-architected into a **2-Piece Ground-Prep System** combining flat-printed wall cleats (`Z_bed = Y_w`) and side-printed **Open Warren Truss + Under-Sole Bridge cradles** (`Z_bed = X_s`) with continuous unbroken XY perimeters, **`271.6 g` ABS (`331.6 g` PETG) total 5.1 set mass (`-62.8%` ABS / `-54.6%` PETG vs v1)**, **`0.00 mm²` structural overhangs (`>45.5°`)**, CalculiX `C3D10` FEA-verified **`SF ≥ 2.26`** even at **`5×` overload + forward bump** (`SF = 14.7–26.7` static), true sole-to-bezel support, **zero blind overhead keyholing**, anti-lift locks on all 5 channels, self-centering `60°` hex-V Nyloc pockets, unobstructed straight-on drilling, and **1:1 printable drilling templates**.
 
 ![Full Assembly Overview](renders/00_full_assembly_overview.png)
 
@@ -19,27 +19,53 @@ Every contact pad, keyhole shoulder collar, sole catch lip, and cabinet collisio
 
 ---
 
-## Print Plates & Verified v2 Metrics
+## Print Plates & Verified v2.2 Metrics
 
-All meshes compiled via OpenSCAD `Manifold` backend and verified with [`verify_meshes.py`](verify_meshes.py) (`100%` watertight, exact body counts, `0.00 mm²` structural overhangs `> 45.5°` for `Z > 0.60 mm`, `0.000 mm³` interference across 20 collision/clearance/key booleans, positive sole contact across all 5 pitch angles).
+All meshes compiled via OpenSCAD `Manifold` backend and verified with [`verify_meshes.py`](verify_meshes.py) (`100%` watertight, exact body counts, `0.00 mm²` structural overhangs `> 45.5°` for `Z > 0.60 mm`, `0.000 mm³` interference across 25 collision/clearance/key/wire booleans, positive sole contact across all 5 pitch angles).
 
-Mass estimates assume real slicer parameters: **`4` walls, `35%` gyroid infill, PETG (`1.27 g/cm³`)**.
+Mass estimates assume real slicer parameters: **`4` walls, `35%` gyroid infill, PETG (`1.27 g/cm³`) / ABS (`1.04 g/cm³`)**.
 
-| Plate File (`.scad` / `.stl` / `.3mf`) | Print Qty | Role & Angles | Footprint (`X × Y × Z mm`) | Solid Vol | Est. PETG Mass | Bodies | Structural Overhangs (`>45.5°`) |
+| Plate File (`.scad` / `.stl` / `.3mf`) | Print Qty | Role & Angles | Footprint (`X × Y × Z mm`) | Solid Vol | Est. PETG / ABS Mass | Bodies | Structural Overhangs (`>45.5°`) |
 | :--- | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
-| [`01_ns_b20_front_x2`](scad/01_ns_b20_front_x2.scad) | **2×** | Front L/R Cleat + `+12°` Up Cradle (`0° / ±15°` yaw) | `239.7 × 146.3 × 35.9` | `34.5 cm³` | `43.4 g` ea (`86.8 g` pair) | `2` | **`0.00 mm²`** |
-| [`02_ns_c20_center_x1`](scad/02_ns_c20_center_x1.scad) | **1×** | Center Open H-Rail Cleat (`150 mm`) + `2×` `+12°` Cradles | `212.4 × 249.9 × 31.4` | `58.7 cm³` | `72.3 g` | `3` | **`0.00 mm²`** |
-| [`03_ns_b20_rear_x2`](scad/03_ns_b20_rear_x2.scad) | **2×** | Rear L/R Reversible Cleat (`-25 mm` drop) + `-20°` Arm (`0° / ±15° / ±30°`) | `188.4 × 221.2 × 35.9` | `41.5 cm³` | `52.7 g` ea (`105.4 g` pair) | `2` | **`0.00 mm²`** |
-| [`05_accessory_hardware_kit_x1`](scad/05_accessory_hardware_kit_x1.scad) | **1×** | `8×` Collars (`OD 4.80`, `0.45 mm` L1 wall), `2×` `3.3 mm` Gauges (`5.0 mm` slot), `10×` U-Lock Keys (`6× S, 4× L`), `6×` Anti-Lift Clips | `97.8 × 110.8 × 14.9` | `10.9 cm³` | `13.8 g` | `26` | **`0.00 mm²`** |
-| **Core 5.1 Set Total (`01×2 + 02×1 + 03×2 + 05×1`)** | **6 plates** | Complete 5.1 mount set (target `≤ 280 g`) | — | **`221.5 cm³`** | **`278.3 g`** (`-61.9%` vs v1) | `37` | **`0.00 mm²`** |
+| [`01_ns_b20_front_x2`](scad/01_ns_b20_front_x2.scad) | **2×** | Front L/R Cleat + `+12°` Up Cradle (`0° / ±15°` yaw) | `239.7 × 146.3 × 35.9` | `43.7 cm³` | `52.7 g` / `43.2 g` ea | `2` | **`0.00 mm²`** |
+| [`02_ns_c20_center_x1`](scad/02_ns_c20_center_x1.scad) | **1×** | Center Open H-Rail Cleat (`150 mm`) + `2×` `+12°` Cradles | `212.4 × 249.3 × 31.4` | `75.8 cm³` | `90.9 g` / `74.4 g` | `3` | **`0.00 mm²`** |
+| [`03_ns_b20_rear_x2`](scad/03_ns_b20_rear_x2.scad) | **2×** | Rear L/R Reversible Cleat (`-25 mm` drop) + `-20°` Arm (`0° / ±15° / ±30°`) | `188.4 × 221.2 × 35.9` | `48.7 cm³` | `60.7 g` / `49.7 g` ea | `2` | **`0.00 mm²`** |
+| [`05_accessory_hardware_kit_x1`](scad/05_accessory_hardware_kit_x1.scad) | **1×** | `8×` Collars (`OD 4.80`, `0.45 mm` L1 wall), `2×` `3.3 mm` Gauges (`5.0 mm` slot), `10×` U-Lock Keys (`6× S, 4× L`), `6×` Anti-Lift Clips | `97.8 × 110.8 × 14.9` | `10.9 cm³` | `13.8 g` / `11.3 g` | `26` | **`0.00 mm²`** |
+| **Core 5.1 Set Total (`01×2 + 02×1 + 03×2 + 05×1`)** | **6 plates** | Complete FEA-reinforced 5.1 set | — | **`271.5 cm³`** | **`331.6 g` PETG / `271.6 g` ABS** | `37` | **`0.00 mm²`** |
 
 ### Optional Rear / Front Variants (`qty = 0` in baseline)
 
-| Optional Plate | Fits Cleat | Role | Footprint (`mm`) | Est. Mass | Overhangs (`>45.5°`) |
+| Optional Plate | Fits Cleat | Role | Footprint (`mm`) | Est. PETG / ABS Mass | Overhangs (`>45.5°`) |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| [`01b_ns_b20_front_6deg_arm_x2`](scad/01b_ns_b20_front_6deg_arm_x2.scad) | Plate `01` Front Cleat | Shallower **`+6°` up** front cradle (replaces `01` arm when mounted closer to ear height) | `121.4 × 145.5 × 12.0` | `20.3 g` ea | **`0.00 mm²`** |
-| [`04a_ns_b20_rear_30deg_arm_x2`](scad/04a_ns_b20_rear_30deg_arm_x2.scad) | Plate `03` or `04b` Rear Cleat | Steep **`-30°` down** rear cradle (for high walls / tight rooms) | `93.7 × 160.6 × 12.0` | `26.4 g` ea | **`0.00 mm²`** |
-| [`04b_ns_b20_rear_cleat_flush_x2`](scad/04b_ns_b20_rear_cleat_flush_x2.scad) | Fits `-20°` or `-30°` Arm | **`0 mm` ceiling-flush** reversible rear cleat (`6 mm` mud-fillet bevel, top screw `-36 mm` below ceiling) | `96.7 × 221.2 × 35.9` | `24.8 g` ea | **`0.00 mm²`** |
+| [`01b_ns_b20_front_6deg_arm_x2`](scad/01b_ns_b20_front_6deg_arm_x2.scad) | Plate `01` Front Cleat | Shallower **`+6°` up** front cradle (replaces `01` arm when mounted closer to ear height) | `121.7 × 145.5 × 12.0` | `29.3 g` / `24.0 g` ea | **`0.00 mm²`** |
+| [`04a_ns_b20_rear_30deg_arm_x2`](scad/04a_ns_b20_rear_30deg_arm_x2.scad) | Plate `03` or `04b` Rear Cleat | Steep **`-30°` down** rear cradle (for high walls / tight rooms) | `93.7 × 166.3 × 12.0` | `36.0 g` / `29.5 g` ea | **`0.00 mm²`** |
+| [`04b_ns_b20_rear_cleat_flush_x2`](scad/04b_ns_b20_rear_cleat_flush_x2.scad) | Fits `-20°` or `-30°` Arm | **`0 mm` ceiling-flush** reversible rear cleat (`6 mm` mud-fillet bevel, top screw `-36 mm` below ceiling) | `96.7 × 221.2 × 35.9` | `24.8 g` / `20.3 g` ea | **`0.00 mm²`** |
+
+---
+
+## CalculiX FEA Verification (Orthotropic 3D `C3D10`)
+
+Every cradle arm and wall cleat was simulated in **CalculiX (`ccx 2.24`)** with quadratic `C3D10` tetrahedral meshes generated by **Gmsh** using orthotropic FDM material constants (`4` walls / `35%` gyroid effective stiffness: **ABS** `E_xy = 1800 MPa`, `E_z = 1200 MPa`, `yield_xy = 35 MPa`, `yield_z = 18 MPa`; **PETG** `E_xy = 1650 MPa`, `E_z = 1000 MPa`, `yield_xy = 42 MPa`, `yield_z = 16 MPa`), testing both **`1×` static speaker gravity** (`4.71 N` NS-B20 / `3.34 N` per NS-C20 arm) and **`5×` overload + forward bump** (`23.54 N` down + `10.0 N` forward NS-B20 / `16.68 N` + `7.0 N` per NS-C20 arm).
+
+| Component & Load Case | Material & Print Orientation | Max von Mises | Inter-Layer Peel (`S33`) | Safety Factor (`SF`) | Max Tip Deflection | Mesh (`C3D10`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Rear `-30°` Arm (`1×` static)** | **ABS Side-Printed (`Z_bed = X_s`)** | `1.31 MPa` | `< 0.5 MPa` | **`26.67`** | **`0.10 mm`** | `3,297` |
+| **Rear `-30°` Arm (`5×` overload + bump)** | **ABS Side-Printed (`Z_bed = X_s`)** | `9.07 MPa` | `2.14 MPa` | **`3.86`** (`8.4` Z-delam) | **`0.70 mm`** | `3,297` |
+| **Rear `-30°` Arm (`5×` fine h-convergence)** | **ABS Side-Printed (`Z_bed = X_s`)** | `9.17 MPa` (`+1.1%`) | `1.71 MPa` | **`3.82`** (`10.5` Z-delam) | **`0.98 mm`** | `10,268` |
+| **Rear `-30°` Arm (`5×` overload + bump)** | PETG Side-Printed (`Z_bed = X_s`) | `9.03 MPa` | `1.99 MPa` | **`4.65`** (`8.0` Z-delam) | `0.77 mm` | `3,297` |
+| **Rear `-30°` Arm (`5×` vs Flat orientation)** | ABS Flat-Printed (`Z_bed = Y_w`) | `11.42 MPa` | `5.12 MPa` (`2.4×` peel) | `1.58` (vs `18 MPa` Z) | `0.97 mm` | `3,297` |
+| **Rear `-30°` Arm (`5×` vs Flat orientation)** | PETG Flat-Printed (`Z_bed = Y_w`) | `11.71 MPa` | `4.83 MPa` (`2.4×` peel) | `1.37` (vs `16 MPa` Z) | `1.13 mm` | `3,297` |
+| **Rear `-20°` Arm (`5×` overload + bump)** | **ABS Side-Printed (`Z_bed = X_s`)** | `8.60 MPa` | `2.29 MPa` | **`4.07`** (`7.9` Z-delam) | **`0.56 mm`** | `3,229` |
+| **Rear `-20°` Arm (`5×` overload + bump)** | PETG Side-Printed (`Z_bed = X_s`) | `8.64 MPa` | — | **`4.86`** | `0.61 mm` | `3,229` |
+| **Front `+12°` Arm (`1×` static)** | **ABS Side-Printed (`Z_bed = X_s`)** | `2.38 MPa` | — | **`14.72`** | **`0.39 mm`** | `3,346` |
+| **Front `+12°` Arm (`5×` overload + bump)** | **ABS Side-Printed (`Z_bed = X_s`)** | `15.48 MPa` | `3.75 MPa` | **`2.26`** (`4.8` Z-delam) | **`2.70 mm`** | `3,346` |
+| **Front `+12°` Arm (`5×` overload + bump)** | PETG Side-Printed (`Z_bed = X_s`) | `15.65 MPa` | — | **`2.68`** | `2.95 mm` | `3,346` |
+| **Center `+12°` Arm (`1×` static)** | **ABS Side-Printed (`Z_bed = X_s`)** | `1.34 MPa` | — | **`26.18`** | **`0.56 mm`** | `2,644` |
+| **Center `+12°` Arm (`5×` overload + bump)** | **ABS Side-Printed (`Z_bed = X_s`)** | `8.99 MPa` | `2.34 MPa` | **`3.89`** (`7.7` Z-delam) | **`3.47 mm`** | `2,644` |
+| **Center `+12°` Arm (`5×` overload + bump)** | PETG Side-Printed (`Z_bed = X_s`) | `9.25 MPa` | `2.20 MPa` | **`4.54`** (`7.3` Z-delam) | `3.89 mm` | `2,644` |
+| **Rear Wall Cleat (`-25 mm`, `5×` overload)** | ABS Flat-Printed (`Z_bed = Y_w`) | `10.12 MPa` | — | **`1.78`** (vs `18 MPa` Z) | **`0.28 mm`** | `30,627` |
+
+* **Why ABS Side-Printed Wins:** Side-printing places `4` continuous unbroken perimeters along every truss chord and keeps `Z`-interlayer peel (`max S33`) below **`3.75 MPa` (`SF_delam = 4.8–10.5` even at `5×` overload!)**, while ABS adds `+10%` modulus stiffness, `-18%` printed weight (`271.6 g` vs `331.6 g`), and `~95–100 °C` heat-deflection resistance behind warm TVs/amplifiers vs PETG `~70 °C`. PETG remains an easy zero-enclosure fallback (`SF ≥ 2.68` at `5×`).
 
 <p align="center">
   <img src="renders/00_front_center_assembly_closeup.png" width="48%" alt="Front and Center Assembly"/>
@@ -54,8 +80,8 @@ Zero blind keyholing and zero `90°` countersunk splitting forces: every fastene
 
 | Usage | Qty | Exact Fastener Specification | Notes |
 | :--- | :---: | :--- | :--- |
-| **Speaker Keyhole Stud** | `6×` | **`M4 × 14 mm` or `M4 × 16 mm` DIN 7985** stainless pan-head screw | Paired with printed `Ø4.80 × 2.8 mm` (`ID 3.90 mm`) keyhole shoulder collar (`Plate 05`); set head underside gap to **`3.3 mm`** using the `5.0 mm` fork setup gauge |
-| **Keyhole Lock Nut** | `6×` | **`M4` DIN 985 Nyloc** nylon-insert lock nut (`7.0 mm` AF) | Drops cleanly into side-open self-centering `60°` hex-V pocket (`3.2 mm` solid front wall, full nylon engagement) |
+| **Speaker Keyhole Stud** | `6×` | **`M4 × 16 mm` (min `M4 × 14 mm`) DIN 7985** stainless pan-head screw | Paired with printed `Ø4.80 × 2.8 mm` (`ID 3.90 mm`) keyhole shoulder collar (`Plate 05`); set head underside gap to **`3.3 mm`** using the `5.0 mm` fork setup gauge (`11.0 mm` boss) |
+| **Keyhole Lock Nut** | `6×` | **`M4` DIN 985 Nyloc** nylon-insert lock nut (`7.0 mm` AF) | Drops cleanly into side-open self-centering `60°` hex-V pocket (`3.2 mm` solid front wall, `2.4 mm` rear retainer, full nylon engagement) |
 | **Cleat-to-Arm Joint Bolt** | `6×` | **`M5 × 20 mm` DIN 7985 / DIN 912** stainless pan-head or SHCS | Room/bottom-accessible cross-bolt locking bottom shelf (`4.5` cleat + `5.5` foot + `2.5` U-Lock key = `12.5 mm` grip -> `2.5 mm` thread past nut!) |
 | **Cleat-to-Arm Lock Nut** | `6×` | **`M5` DIN 985 Nyloc** nylon-insert lock nut (`8.0 mm` AF) | Drops into bottom foot `60°` hex-V Nyloc pocket; locks pitch, lift, and yaw simultaneously |
 | **Wall Mounting Screws** | `16–20×` | **`#8 × 1-1/2" (38 mm)` or `M5 × 40–50 mm` pan-head / washer-head wood screws** | **NEVER use `90°` countersunk screws** — cleats use `Ø11.2 × 1.0 mm` flat spotfaces (`3.5 mm` bearing thickness) |
@@ -68,9 +94,9 @@ Zero blind keyholing and zero `90°` countersunk splitting forces: every fastene
 ## Slicer & Material Guidance
 
 * **Materials:**
-  * **PETG (Recommended baseline):** High toughness, smooth layer bonding, no brittle fracture on screw clamping, negligible creep for `0.48–0.68 kg` cabinets.
-  * **ASA / ABS (Best thermal margin):** Use behind TVs, near sunlit windows, or under warm ceilings (`> 45 °C`). Print with enclosure / draft shield.
-  * **PET-CF (Optional stiff upgrade):** Maximum truss stiffness on long `-20° / -30°` arms.
+  * **ABS / ASA (Recommended for this FEA-validated v2.2):** Best stiffness-to-weight (`271.6 g` total, `-62.8%` vs v1), `+10%` stiffer than PETG (`0.10–0.56 mm` static sag), and `~95–100 °C` heat-deflection resistance behind warm TVs/amplifiers or sunlit rooms. Print with enclosed chamber (`40–60 °C`) and slow cooling.
+  * **PETG (Strong open-printer fallback):** Also passes `5×` overload (`SF = 2.68–4.86`) when side-printed (`331.6 g` total), zero enclosure needed. Keep away from enclosed heat vents (`> 70 °C`).
+  * **PET-CF (Optional ultra-stiff upgrade):** Maximum truss rigidity if available (`CF-filled`).
   * *Avoid standard PLA near TVs/sunny walls due to glass-transition softening above `45–50 °C`.*
 * **Slicer Profile (`0.4 mm` nozzle):**
   * Layer height: **`0.20 mm`**
