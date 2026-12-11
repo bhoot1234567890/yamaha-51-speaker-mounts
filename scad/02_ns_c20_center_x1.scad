@@ -1,6 +1,6 @@
 use <yamaha_mounts_lib.scad>
 
-// Print Quantity: 1 (Center Channel under TV)
-// Print Orientation: Flat wall face down on Z = 0 build plate (0 supports needed)
-to_print_bed()
-    ns_c20_center_mount(pitch_deg = 12.0, y_offset = 20.0);
+// Print Quantity: 1 (Center Channel NS-C20 under TV, +12 deg up, 150.0 mm dual keyhole)
+// Includes: 1x Open H-Rail Wall Cleat + 2x Side-Printed +12 deg Truss Cradles
+// Orientation: Pre-oriented flat on Z = 0 build plate (ZERO supports needed)
+plate_02_center_12deg();
